@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { allowlistPaths, isIndexable } from '@/lib/data/indexAllowlist';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubRedirects } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { cities } from '@/lib/data/cities';
 
@@ -41,7 +41,12 @@ function linksFor(path: string): string[] {
   let re: RegExp | null = null;
   let m: RegExpMatchArray | null;
   if ((m = path.match(/^\/services\/([^/]+)$/))) {
-    re = new RegExp(`^/(cities/[^/]+/)?(brands/[^/]+/)?services/${m[1]}$`);
+    // A consolidated hub (hubRedirects) also lists pages of the services merged into it,
+    // since their own hub URL now redirects here.
+    const hub = m[1].replace(/-repair$/, '');
+    const merged = Object.keys(hubRedirects).filter((k) => hubRedirects[k] === hub).map((k) => `${k}-repair`);
+    const services = [m[1], ...merged].join('|');
+    re = new RegExp(`^/(cities/[^/]+/)?(brands/[^/]+/)?services/(${services})$`);
   } else if ((m = path.match(/^\/brands\/([^/]+)$/))) {
     re = new RegExp(`^/(cities/[^/]+/)?brands/${m[1]}(/services/[^/]+)?$`);
   } else if ((m = path.match(/^\/cities\/([^/]+)$/))) {
