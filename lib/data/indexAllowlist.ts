@@ -27,7 +27,6 @@ const ALLOWED = new Set<string>([
   '/services/rowing-machine-repair',
   '/services/spin-bike-repair',
   '/services/stair-machine-repair',
-  '/services/stationary-bike-repair',
   '/services/treadmill-repair',
   '/services/weight-machine-repair',
 ]);
