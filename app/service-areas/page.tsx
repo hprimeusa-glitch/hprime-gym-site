@@ -2,6 +2,7 @@ import { publicCities as cities } from '@/lib/data/cities';
 import { counties } from '@/lib/data/counties';
 import { MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 export const metadata = {
   title: 'Service Areas | Gym Equipment Repair in Denver Metro - Denver, Arapahoe, Jefferson, Adams, Douglas, Boulder Counties',
@@ -169,6 +170,7 @@ export default function ServiceAreasPage() {
           </div>
         </div>
       </section>
+      <IndexedRelatedLinks path="/service-areas" title="Cities we serve" />
     </>
   );
 }

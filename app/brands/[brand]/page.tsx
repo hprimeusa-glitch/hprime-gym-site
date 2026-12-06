@@ -16,6 +16,7 @@ import { getBrandEquipmentPhoto } from '@/lib/data/brandPhotos';
 import { generatePageMetadata } from '@/lib/seo/metadata';
 import { generateLocalBusinessSchema, generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/seo/schema';
 import { getBrandContent } from '@/lib/data/brandContent';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 interface PageProps {
   params: Promise<{
@@ -87,6 +88,7 @@ export default async function BrandRepairPage({ params }: PageProps) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <BrandDeepPage content={deep} brand={brand} guideSlugs={guideSlugs} />
+        <IndexedRelatedLinks path={`/brands/${brandSlug}`} title={`More ${brand.name} repair pages`} />
       </>
     );
   }
@@ -200,6 +202,8 @@ export default async function BrandRepairPage({ params }: PageProps) {
 
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       <SEOContent brand={cleanSlug} />
+
+      <IndexedRelatedLinks path={`/brands/${brandSlug}`} title={`More ${brand.name} repair pages`} />
     </>
   );
 }

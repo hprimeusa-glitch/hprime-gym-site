@@ -39,3 +39,6 @@ export function isIndexable(pathname: string): boolean {
 }
 
 export const allowlistSize = ALLOWED.size;
+
+/** Every indexable path; hub pages link to these so none depends on noindex parents. */
+export const allowlistPaths: readonly string[] = Array.from(ALLOWED);

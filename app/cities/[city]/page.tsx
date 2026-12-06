@@ -10,6 +10,7 @@ import { cities, publicCities, getCitiesByCounty } from '@/lib/data/cities';
 import { appliances } from '@/lib/data/appliances';
 import { generatePageMetadata } from '@/lib/seo/metadata';
 import { generateLocalBusinessSchema, generateServiceSchema, generateBreadcrumbSchema } from '@/lib/seo/schema';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 
 interface PageProps {
   params: Promise<{
@@ -208,6 +209,8 @@ export default async function CityPage({ params }: PageProps) {
           </div>
         </section>
       )}
+
+      <IndexedRelatedLinks path={`/cities/${citySlug}`} title={`Gym equipment repair services in ${city.name}`} />
     </>
   );
 }
