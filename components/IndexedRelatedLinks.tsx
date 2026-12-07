@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { allowlistPaths, isIndexable } from '@/lib/data/indexAllowlist';
-import { appliances, hubRedirects } from '@/lib/data/appliances';
+import { appliances, hubRedirects, slugFromServiceSegment } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { cities } from '@/lib/data/cities';
 
@@ -15,8 +15,10 @@ import { cities } from '@/lib/data/cities';
  * generated allowlist, so it updates on every allowlist run.
  */
 
-const applianceName = (slug: string) =>
-  appliances.find((a) => `${a.slug}-repair` === slug)?.name ?? humanize(slug.replace(/-repair$/, ''));
+const applianceName = (segment: string) => {
+  const slug = slugFromServiceSegment(segment);
+  return appliances.find((a) => a.slug === slug)?.name ?? humanize(slug);
+};
 const brandName = (slug: string) =>
   brands.find((b) => `${b.slug}-repair` === slug)?.name ?? humanize(slug.replace(/-repair$/, ''));
 const cityName = (slug: string) => cities.find((c) => c.slug === slug)?.name ?? humanize(slug);
@@ -42,10 +44,11 @@ function linksFor(path: string): string[] {
   let m: RegExpMatchArray | null;
   if ((m = path.match(/^\/services\/([^/]+)$/))) {
     // A consolidated hub (hubRedirects) also lists pages of the services merged into it,
-    // since their own hub URL now redirects here.
-    const hub = m[1].replace(/-repair$/, '');
+    // since their own hub URL now redirects here. City and brand subpages keep the
+    // `{slug}-repair` segment even when the hub itself moved (hubPathOverrides).
+    const hub = slugFromServiceSegment(m[1]);
     const merged = Object.keys(hubRedirects).filter((k) => hubRedirects[k] === hub).map((k) => `${k}-repair`);
-    const services = [m[1], ...merged].join('|');
+    const services = [`${hub}-repair`, ...merged].join('|');
     re = new RegExp(`^/(cities/[^/]+/)?(brands/[^/]+/)?services/(${services})$`);
   } else if ((m = path.match(/^\/brands\/([^/]+)$/))) {
     re = new RegExp(`^/(cities/[^/]+/)?brands/${m[1]}(/services/[^/]+)?$`);
@@ -55,7 +58,8 @@ function linksFor(path: string): string[] {
     re = /^\/cities\/[^/]+$/;
   }
   if (!re) return [];
-  return allowlistPaths.filter((p) => p !== path && re!.test(p)).sort();
+  // Service hubs themselves (/services/x) are never listed as related pages.
+  return allowlistPaths.filter((p) => p !== path && !/^\/services\/[^/]+$/.test(p) && re!.test(p)).sort();
 }
 
 export default function IndexedRelatedLinks({ path, title }: { path: string; title?: string }) {

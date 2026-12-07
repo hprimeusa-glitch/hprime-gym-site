@@ -5,6 +5,7 @@ import ApplianceCards from '@/components/ApplianceCards';
 import type { BrandContent } from '@/lib/data/brandContent';
 import type { Brand } from '@/lib/data/brands';
 import { serviceContent } from '@/lib/data/serviceContent';
+import { hubPath } from '@/lib/data/appliances';
 import { getBrandEquipmentPhoto } from '@/lib/data/brandPhotos';
 import { PHONE_NUMBER, PHONE_DISPLAY } from '@/lib/utils';
 
@@ -50,7 +51,7 @@ export default function BrandDeepPage({ content, brand, guideSlugs }: Props) {
         heading={`Repair guides for ${brand.name} equipment`}
         items={guideSlugs.map((slug) => ({
           key: slug,
-          href: `/services/${slug}-repair`,
+          href: hubPath(slug),
           title: `${serviceContent[slug].name.charAt(0).toUpperCase() + serviceContent[slug].name.slice(1)} repair in Denver`,
           image: getBrandEquipmentPhoto(brand.slug, slug),
           alt: `${brand.name} ${serviceContent[slug].name}`,

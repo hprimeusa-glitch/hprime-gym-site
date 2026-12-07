@@ -6,7 +6,7 @@ import Hero from '@/components/Hero';
 import Reviews from '@/components/Reviews';
 import SEOContent from '@/components/SEOContent';
 import ServiceDeepPage from '@/components/ServiceDeepPage';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath, hubSegment, slugFromServiceSegment } from '@/lib/data/appliances';
 import { brands } from '@/lib/data/brands';
 import { getBrandsForAppliance } from '@/lib/data/serviceBrands';
 import { getEquipmentImage } from '@/lib/data/equipmentImages';
@@ -23,7 +23,7 @@ interface PageProps {
 
 export async function generateStaticParams() {
   return appliances.map((appliance) => ({
-    appliance: `${appliance.slug}-repair`,
+    appliance: hubSegment(appliance.slug),
   }));
 }
 
@@ -32,8 +32,8 @@ export const dynamicParams = true;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { appliance: applianceSlug } = await params;
-  // Remove -repair suffix to find appliance
-  const cleanSlug = applianceSlug.replace('-repair', '');
+  // URL segment -> appliance slug (handles hubs moved to their own segment)
+  const cleanSlug = slugFromServiceSegment(applianceSlug);
   const appliance = appliances.find(a => a.slug === cleanSlug);
   if (!appliance) return {};
 
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ApplianceRepairPage({ params }: PageProps) {
   const { appliance: applianceSlug } = await params;
-  // Remove -repair suffix to find appliance
-  const cleanSlug = applianceSlug.replace('-repair', '');
+  // URL segment -> appliance slug (handles hubs moved to their own segment)
+  const cleanSlug = slugFromServiceSegment(applianceSlug);
   const appliance = appliances.find(a => a.slug === cleanSlug);
   
   if (!appliance) {
@@ -94,7 +94,7 @@ export default async function ApplianceRepairPage({ params }: PageProps) {
       <>
         {schemaTags}
         <ServiceDeepPage content={deep} image={appliance.image} brandSlugs={deep.brandSlugs} />
-        <IndexedRelatedLinks path={`/services/${applianceSlug}`} title={`${appliance.name} repair by area and brand`} />
+        <IndexedRelatedLinks path={hubPath(cleanSlug)} title={`${appliance.name} repair by area and brand`} />
       </>
     );
   }
@@ -246,7 +246,7 @@ export default async function ApplianceRepairPage({ params }: PageProps) {
       {/* Long-form SEO text sits below reviews so the selling blocks come first */}
       <SEOContent appliance={cleanSlug} />
 
-      <IndexedRelatedLinks path={`/services/${applianceSlug}`} title={`${appliance.name} repair by area and brand`} />
+      <IndexedRelatedLinks path={hubPath(cleanSlug)} title={`${appliance.name} repair by area and brand`} />
     </>
   );
 }

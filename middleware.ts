@@ -4,6 +4,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { geolocation } from '@vercel/edge';
+import { hubPathOverrides } from '@/lib/data/appliances';
 
 export const config = {
   matcher: [
@@ -67,6 +68,13 @@ const CITY_NAME_TO_SLUG: Record<string, string> = {
   'Limassol': 'limassol',
 };
 
+// A hub moved to its own segment (hubPathOverrides, e.g. treadmill-repair-denver)
+// keeps `{slug}-repair` on its city pages: map it back before the city rewrite.
+function citySegment(servicePath: string): string {
+  const moved = Object.keys(hubPathOverrides).find((slug) => hubPathOverrides[slug] === `/services/${servicePath}`);
+  return moved ? `${moved}-repair` : servicePath;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
@@ -94,7 +102,7 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
 
     if (pathname.match(/^\/services\/.+/)) {
-      const servicePath = pathname.replace('/services/', '');
+      const servicePath = citySegment(pathname.replace('/services/', ''));
       url.pathname = `/cities/denver/services/${servicePath}`;
       return NextResponse.rewrite(url);
     }
@@ -125,7 +133,7 @@ export function middleware(request: NextRequest) {
 
   // Pattern 1: /services/[appliance]-repair → /cities/[city]/services/[appliance]-repair
   if (pathname.match(/^\/services\/.+/)) {
-    const servicePath = pathname.replace('/services/', '');
+    const servicePath = citySegment(pathname.replace('/services/', ''));
     newPathname = `/cities/${citySlug}/services/${servicePath}`;
   }
 

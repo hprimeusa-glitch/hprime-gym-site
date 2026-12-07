@@ -8,7 +8,7 @@ import SEOContent from '@/components/SEOContent';
 import BrandDeepPage from '@/components/BrandDeepPage';
 import ApplianceCards from '@/components/ApplianceCards';
 import { brands } from '@/lib/data/brands';
-import { appliances, hubRedirects } from '@/lib/data/appliances';
+import { appliances, hubPath, hubRedirects } from '@/lib/data/appliances';
 import { serviceContent } from '@/lib/data/serviceContent';
 import { getAppliancesForBrand } from '@/lib/data/serviceBrands';
 import { getEquipmentImagesForBrand } from '@/lib/data/equipmentImages';
@@ -139,7 +139,7 @@ export default async function BrandRepairPage({ params }: PageProps) {
             {guideSlugs.map((slug, i) => (
               <span key={slug}>
                 {i > 0 && (i === guideSlugs.length - 1 ? ' and ' : ', ')}
-                <Link href={`/services/${slug}-repair`} className="font-semibold hover:underline" style={{ color: '#398ffc' }}>
+                <Link href={hubPath(slug)} className="font-semibold hover:underline" style={{ color: '#398ffc' }}>
                   {serviceContent[slug].name.toLowerCase()} repair in Denver
                 </Link>
               </span>

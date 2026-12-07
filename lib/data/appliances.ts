@@ -214,6 +214,31 @@ export const hubRedirects: Record<string, string> = {
 
 export const hubAppliances = appliances.filter((a) => !(a.slug in hubRedirects));
 
+/**
+ * Hubs moved to a new URL key: slug -> new hub path. The old /services/{slug}-repair
+ * 308s to the new path (next.config.ts); city and brand subpages keep their
+ * `{slug}-repair` URLs (middleware maps the new segment back for the geo rewrite).
+ * scripts/seo-content-pipeline/index_allowlist.py reads this map: the new path is
+ * core, the old one is excluded. Same format as h-prime-site.
+ * treadmill (2026-12-07): Google never crawled /services/treadmill-repair
+ * ("URL is unknown") while new URLs on the domain were crawled within a day.
+ */
+export const hubPathOverrides: Record<string, string> = {
+  'treadmill': '/services/treadmill-repair-denver',
+};
+
+/** Path of the service hub for an appliance slug, e.g. /services/treadmill-repair-denver. */
+export const hubPath = (slug: string): string => hubPathOverrides[slug] ?? `/services/${slug}-repair`;
+
+/** URL segment of a service hub: /services/{segment}. */
+export const hubSegment = (slug: string): string => hubPath(slug).replace(/^\/services\//, '');
+
+/** Appliance slug for a /services/{segment} hub segment or a city/brand `{slug}-repair` segment. */
+export function slugFromServiceSegment(segment: string): string {
+  const moved = Object.keys(hubPathOverrides).find((s) => hubPathOverrides[s] === `/services/${segment}`);
+  return moved ?? segment.replace(/-repair$/, '');
+}
+
 export const commercialAppliances = [
   {
     slug: 'commercial-treadmill',

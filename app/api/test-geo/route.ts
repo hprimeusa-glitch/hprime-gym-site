@@ -38,7 +38,7 @@ export function GET(request: NextRequest) {
   }
 
   const testUrls = [
-    `/services/treadmill-repair?utm_source=google&utm_medium=cpc&utm_campaign=test`,
+    `/services/treadmill-repair-denver?utm_source=google&utm_medium=cpc&utm_campaign=test`,
     `/services/elliptical-repair?utm_source=google&utm_medium=cpc&utm_campaign=test`,
     `/services/stationary-bike-repair?utm_source=google&utm_medium=cpc&utm_campaign=test`,
     `/brands/life-fitness-repair/services/treadmill-repair?utm_source=google&utm_medium=cpc&utm_campaign=test`,

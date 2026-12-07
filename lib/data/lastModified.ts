@@ -16,7 +16,7 @@ export const TEMPLATE_LAST_MODIFIED = '2026-09-20';
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   '/blog': '2026-11-10',
   '/': '2026-09-28',
-  '/services/treadmill-repair': '2026-09-23',
+  '/services/treadmill-repair-denver': '2026-12-07', // hub moved from /services/treadmill-repair
   '/services/elliptical-repair': '2026-09-23',
   '/services/spin-bike-repair': '2026-09-28',
   '/brands/nordictrack-repair': '2026-10-12',

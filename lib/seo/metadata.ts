@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { isIndexable } from '@/lib/data/indexAllowlist';
+import { hubPath } from '@/lib/data/appliances';
 
 interface SEOParams {
   city?: string;
@@ -171,7 +172,7 @@ function buildCanonicalUrl(params: SEOParams): string {
   } else if (brand) {
     path = `/brands/${brand}-repair`;
   } else if (appliance) {
-    path = `/services/${appliance}-repair`;
+    path = hubPath(appliance);
   } else {
     path = '/';
   }

@@ -7,7 +7,7 @@ import { PhoneCall, AlertTriangle } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_NUMBER, SERVICE_CALL_FEE } from '@/lib/utils';
 import { generateLocalBusinessSchema, generateFAQSchema } from '@/lib/seo/schema';
 import { brands } from '@/lib/data/brands';
-import { appliances } from '@/lib/data/appliances';
+import { appliances, hubPath } from '@/lib/data/appliances';
 import {
   commercialIntro,
   commercialSections,
@@ -193,7 +193,7 @@ export default function CommercialPage() {
               })}
             </div>
             <p className="mt-6 text-center text-gray-600">
-              Written guides: <Link href="/services/treadmill-repair" className="underline hover:text-[#1B2A4A]">treadmill repair</Link>,{' '}
+              Written guides: <Link href={hubPath('treadmill')} className="underline hover:text-[#1B2A4A]">treadmill repair</Link>,{' '}
               <Link href="/services/elliptical-repair" className="underline hover:text-[#1B2A4A]">elliptical repair</Link>,{' '}
               <Link href="/services/spin-bike-repair" className="underline hover:text-[#1B2A4A]">spin bike repair</Link>.
             </p>

@@ -1,7 +1,7 @@
 import Hero from '@/components/Hero';
 import Reviews from '@/components/Reviews';
 import BrandsSection from '@/components/BrandsSection';
-import { hubAppliances } from '@/lib/data/appliances';
+import { hubAppliances, hubPath } from '@/lib/data/appliances';
 import { publicCities as cities } from '@/lib/data/cities';
 import { reviews } from '@/lib/data/reviews';
 import { CheckCircle, Clock, Users, Wrench } from 'lucide-react';
@@ -164,7 +164,7 @@ export default function HomePage() {
             {hubAppliances.map((appliance) => (
               <Link
                 key={appliance.slug}
-                href={`/services/${appliance.slug}-repair`}
+                href={hubPath(appliance.slug)}
                 prefetch={false}
                 className="bg-white rounded-lg shadow-md hover:shadow-xl transition overflow-hidden group"
               >

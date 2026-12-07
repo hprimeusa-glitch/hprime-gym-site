@@ -8,12 +8,30 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
-  // Consolidated service hubs, see hubRedirects in lib/data/appliances.ts
+  // Consolidated service hubs, see hubRedirects in lib/data/appliances.ts.
+  // Moved hubs, see hubPathOverrides there. Destinations are never redirected
+  // themselves, so every rule is a single hop; the query string is kept.
   async redirects() {
     return [
+      // Our old project's production alias served the whole site with 200 and was
+      // seen in Google's index. Exact host only: per-deployment preview URLs
+      // (hprime-gym-site-<hash>-<team>.vercel.app) stay reachable for deploy checks.
+      // Vercel's domain redirect cannot target a domain outside the project, and
+      // www.hprime-gym.com lives in the client's Vercel account. Path and query kept.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'hprime-gym-site\\.vercel\\.app' }],
+        destination: 'https://www.hprime-gym.com/:path*',
+        permanent: true,
+      },
       {
         source: '/services/stationary-bike-repair',
         destination: '/services/spin-bike-repair',
+        permanent: true,
+      },
+      {
+        source: '/services/treadmill-repair',
+        destination: '/services/treadmill-repair-denver',
         permanent: true,
       },
     ];
