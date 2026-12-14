@@ -35,7 +35,7 @@ export function LocalBusinessSchema({ name, city, county, service }: LocalBusine
     '@type': 'LocalBusiness',
     '@id': 'https://www.hprime-gym.com/#organization',
     name: businessName,
-    legalName: 'H-Prime Gym Equipment Repair LLC',
+    legalName: 'H-Prime Co',
     description: service
       ? `Professional ${service} service in ${areaServed}. Same-day appointments, experienced technicians, all major brands.`
       : `Professional gym equipment repair service in ${areaServed}. Same-day appointments, experienced technicians, all major brands.`,
