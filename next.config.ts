@@ -34,6 +34,16 @@ const nextConfig: NextConfig = {
         destination: '/services/treadmill-repair-denver',
         permanent: true,
       },
+      {
+        source: '/services/rowing-machine-repair',
+        destination: '/services/rowing-machine-repair-denver',
+        permanent: true,
+      },
+      {
+        source: '/services/weight-machine-repair',
+        destination: '/services/weight-machine-repair-denver',
+        permanent: true,
+      },
     ];
   },
 

@@ -222,9 +222,13 @@ export const hubAppliances = appliances.filter((a) => !(a.slug in hubRedirects))
  * core, the old one is excluded. Same format as h-prime-site.
  * treadmill (2026-12-07): Google never crawled /services/treadmill-repair
  * ("URL is unknown") while new URLs on the domain were crawled within a day.
+ * rowing-machine, weight-machine (2026-12-15): same pattern, never crawled; the
+ * treadmill move was crawled and indexed the same day. stair-machine stays as the control.
  */
 export const hubPathOverrides: Record<string, string> = {
   'treadmill': '/services/treadmill-repair-denver',
+  'rowing-machine': '/services/rowing-machine-repair-denver',
+  'weight-machine': '/services/weight-machine-repair-denver',
 };
 
 /** Path of the service hub for an appliance slug, e.g. /services/treadmill-repair-denver. */

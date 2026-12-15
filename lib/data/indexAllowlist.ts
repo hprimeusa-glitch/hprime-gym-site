@@ -26,11 +26,11 @@ const ALLOWED = new Set<string>([
   '/parts',
   '/service-areas',
   '/services/elliptical-repair',
-  '/services/rowing-machine-repair',
+  '/services/rowing-machine-repair-denver',
   '/services/spin-bike-repair',
   '/services/stair-machine-repair',
   '/services/treadmill-repair-denver',
-  '/services/weight-machine-repair',
+  '/services/weight-machine-repair-denver',
 ]);
 
 /** True when the path may be indexed and may appear in a sitemap. */

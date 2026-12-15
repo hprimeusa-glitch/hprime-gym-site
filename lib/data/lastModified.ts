@@ -19,6 +19,8 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   '/services/treadmill-repair-denver': '2026-12-07', // hub moved from /services/treadmill-repair
   '/services/elliptical-repair': '2026-09-23',
   '/services/spin-bike-repair': '2026-09-28',
+  '/services/rowing-machine-repair-denver': '2026-12-15', // hub moved from /services/rowing-machine-repair
+  '/services/weight-machine-repair-denver': '2026-12-15', // hub moved from /services/weight-machine-repair
   '/brands/nordictrack-repair': '2026-10-12',
   '/commercial': '2026-10-19',
 };
