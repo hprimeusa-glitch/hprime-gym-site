@@ -1,6 +1,7 @@
 import Hero from '@/components/Hero';
 import Reviews from '@/components/Reviews';
 import BrandsSection from '@/components/BrandsSection';
+import IndexedRelatedLinks from '@/components/IndexedRelatedLinks';
 import { hubAppliances, hubPath } from '@/lib/data/appliances';
 import { publicCities as cities } from '@/lib/data/cities';
 import { reviews } from '@/lib/data/reviews';
@@ -241,6 +242,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <IndexedRelatedLinks path="/" title="Popular service areas" />
 
       {/* Reviews */}
       <Reviews />

@@ -11,7 +11,7 @@ import { cities } from '@/lib/data/cities';
  * while their natural parents render `noindex, follow`. Google stops recrawling
  * long-standing noindex pages, so links that live only there stop passing. Each
  * kept page therefore gets a link from an indexable hub: the service, brand or
- * city page it belongs to, or /service-areas for city pages. The list follows the
+ * city page it belongs to, or /service-areas (and the home page) for city pages. The list follows the
  * generated allowlist, so it updates on every allowlist run.
  */
 
@@ -55,6 +55,10 @@ function linksFor(path: string): string[] {
   } else if ((m = path.match(/^\/cities\/([^/]+)$/))) {
     re = new RegExp(`^/cities/${m[1]}/.+$`);
   } else if (path === '/service-areas') {
+    // City hubs plus city x service pages: the area hub is their natural second parent.
+    re = /^\/cities\/.+$/;
+  } else if (path === '/') {
+    // Home page service-areas block: indexable city hubs.
     re = /^\/cities\/[^/]+$/;
   }
   if (!re) return [];
