@@ -89,6 +89,9 @@ export const CLOSED_DATE_RANGES: readonly ClosedRange[] = [
   { from: '2026-11-26', to: '2026-11-28', label: 'Nov 26–28' },
   // Taras 2026-11-06: online booking closed Mon Nov 30 – Fri Dec 4.
   { from: '2026-11-30', to: '2026-12-04', label: 'Nov 30 – Dec 4' },
+  // Taras 2026-12-16: holidays Dec 24-25 and Dec 31 - Jan 1 (ads paused the same days).
+  { from: '2026-12-24', to: '2026-12-25', label: 'Dec 24–25' },
+  { from: '2026-12-31', to: '2027-01-01', label: 'Dec 31 – Jan 1' },
 ];
 
 export const closedRangeFor = (dateISO: string): ClosedRange | null =>
